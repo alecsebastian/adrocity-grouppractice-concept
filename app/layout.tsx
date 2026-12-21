@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   description: "Nine therapists, two Asheville offices and telehealth across North Carolina. Answer four short questions and we will suggest who to talk to first.",
   openGraph: { type: "website", siteName: practice.name, locale: "en_US" },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  // A fictional practice shown as a concept: kept out of search results (also sent as a header in vercel.json).
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
