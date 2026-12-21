@@ -5,7 +5,12 @@ export const practice = {
   name: "Halden Therapy Collective",
   shortName: "Halden",
   positioning: "A group practice in Asheville that takes the guesswork out of starting therapy.",
-  url: "https://halden-therapy-concept.netlify.app",
+  // Canonical origin for the sitemap, canonical links and the social image. Set NEXT_PUBLIC_SITE_URL
+  // in Vercel to pin it (e.g. the concept's subdomain); otherwise it follows the project's production
+  // domain, which Vercel exposes at build time without a protocol.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   phone: "(828) 555-0142",
   phoneHref: "tel:+18285550142",
   email: "hello@haldentherapy.example",
