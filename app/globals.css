@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+/* Tokens mirror DESIGN.md. The art carries the colour, so the interface stays neutral
+   and spends one accent (meadow green) on the primary action and active states. */
+@theme {
+  --color-paper: #f4f2ec;
+  --color-surface: #eae7df;
+  --color-raised: #ffffff;
+  --color-ink: #121816;
+  --color-ink-muted: #4b5551;
+  --color-line: #e0dcd2;
+  --color-line-strong: #858073;
+  --color-accent: #c8e6a0;
+  --color-accent-strong: #b5da82;
+  --color-accent-ink: #3d5f1d;
+  --color-accent-wash: #e8f3d8;
+  /* Live status (phones open, accepting clients): a dot beside text, never text itself. */
+  --color-open: #5fae80;
+  --color-secondary: #2f5468;
+  --color-focus: #2e6e9e;
+  --color-alert: #9e3426;
+
+  --color-night: #0e1719;
+  --color-dusk: #16242a;
+  --color-dusk-raised: #1f3038;
+  --color-ink-on-dark: #f2ede3;
+  --color-muted-on-dark: #a7b2ae;
+  --color-line-on-dark: #2c3d44;
+  --color-line-strong-on-dark: #71848c;
+  --color-secondary-on-dark: #9cc2d6;
+  --color-focus-on-dark: #8cc3ea;
+  --color-alert-on-dark: #f2a291;
+
+  /* Round 3 colour world (IMAGE-PROMPTS.md): forest holds the page together, violet is the
+     signature from the phacelia fields, amber is warmth. Measured: violet-on-dark 7.3:1 and
+     muted-on-forest 7.4:1 on forest; violet-ink 6.9:1 on paper. */
+  --color-forest: #1b3328;
+  --color-forest-raised: #24402f;
+  --color-forest-deep: #12241c;
+  --color-muted-on-forest: #b4c4b9;
+  --color-violet: #9b7fd0;
+  --color-violet-ink: #5b4596;
+  --color-violet-on-dark: #c7b6f0;
+  --color-amber: #e9a456;
+
+  --font-display: var(--font-gambetta), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+
+  --spacing-s1: 0.25rem;
+  --spacing-s2: 0.5rem;
+  --spacing-s3: 0.75rem;
+  --spacing-s4: 1rem;
+  --spacing-s5: 1.5rem;
+  --spacing-s6: 2rem;
+  --spacing-s7: 3rem;
+  --spacing-s8: 4rem;
+  --spacing-s9: 6rem;
+  --spacing-s10: 8rem;
+  --spacing-s11: 12rem;
+  --spacing-tap: max(2.75rem, 44px);
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  --ease-settle: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-respond: cubic-bezier(0.2, 0, 0, 1);
+
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+:root {
+  --t-press: 120ms;
+  --t-hover: 220ms;
+  --t-state: 360ms;
+  --t-layout: 560ms;
+  --t-enter: 800ms;
+  --t-reveal: 1200ms;
+
+  --margin: 1.25rem;
+  --gutter: 1rem;
+  /* Inset between the viewport edge and a framed panel: the "floating scene" device. */
+  --inset: 0.5rem;
+  --bento-gap: 0.5rem;
+  --cols: 4;
+  --stage-w: 100%;
+  --header-h: 4.5rem;
+  --header-h-compact: 4rem;
+  --measure: 64ch;
+
+  /* Type scale: clamp(mobile, fluid, desktop max reached near 1280). */
+  --fs-hero: clamp(3.25rem, 0.6rem + 7.4vw, 7.25rem);
+  --fs-display-xl: clamp(3rem, 0.75rem + 6vw, 6rem);
+  --fs-display: clamp(2.5rem, 0.8rem + 4.6vw, 4.75rem);
+  --fs-h1: clamp(2.125rem, 0.9rem + 3.2vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 0.7vw, 1.625rem);
+  --fs-body-l: clamp(1.125rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --sky-dusk: linear-gradient(180deg, #4e6f82 0%, #7f98a6 30%, #b7b8ae 55%, #e2c6a2 74%, #efd2ae 82%, #c7a586 100%);
+  --sky-morning: linear-gradient(180deg, #8fb3c7 0%, #bfd0d3 45%, #ebdfc8 78%, #f4e6cf 100%);
+  --wall-shade: radial-gradient(ellipse 60% 80% at 66% 44%, #2a3537 0%, #172123 55%, #0e1719 100%);
+}
+
+@media (min-width: 48rem) {
+  :root { --margin: 2.5rem; --gutter: 1.25rem; --cols: 8; --header-h: 5rem; --inset: 0.75rem; --bento-gap: 0.75rem; }
+}
+@media (min-width: 64rem) {
+  :root {
+    --margin: 4rem;
+    --gutter: 1.5rem;
+    --cols: 12;
+    --header-h: 5.5rem;
+    --stage-w: min(100%, 177.78vh);
+  }
+}
+
+/* Root scaling: 15px at 1280 to 24px at 2560, bound by height via 177.78vh. */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-padding-top: calc(var(--header-h-compact) + 1rem);
+}
+@media (min-width: 64rem) {
+  html { font-size: clamp(15px, calc(6px + min(0.703125vw, 1.25vh)), 24px); }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-accent-wash); color: var(--color-ink); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* ---------- Layout primitives ---------- */
+.stage {
+  width: var(--stage-w);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.grid-stage {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.section { padding-block: 5rem; position: relative; }
+.section-dense { padding-block: 2.5rem; position: relative; }
+@media (min-width: 64rem) {
+  .section { padding-block: 8rem; }
+  .section-dense { padding-block: 3rem; }
+}
+/* In the components layer so Tailwind utilities (bg-ink, p-s6...) can still override them. */
+@layer components {
+/* ---------- Scenes, glass and cards: the cinematic system ---------- */
+/* A framed scene floats inside the page with a small inset and a large radius. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-inline: var(--inset);
+  border-radius: var(--radius-md);
+}
+@media (min-width: 48rem) { .panel { border-radius: var(--radius-lg); } }
+.scene-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.scene-img img { width: 100%; height: 100%; object-fit: cover; }
+/* Slow settle on entry gives stills a filmic breath without performing. */
+.drift img { transform: scale(1.06); transition: transform 1.8s var(--ease-settle); }
+.drift.is-in img, .intro .drift img { transform: none; }
+.intro .drift img { animation: drift-in 2.2s var(--ease-settle) both; }
+@keyframes drift-in { from { transform: scale(1.06); } }
+.scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+/* Glass on imagery. Text stays white. A smoky tint, not a white wash: a white wash lightens a
+   bright photo under white text, which failed WCAG 1.4.3 over the sunlit scenes (qa/image-contrast.mjs). */
+.glass {
+  background: rgb(16 24 22 / 0.34);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.26);
+  color: #fff;
+}
+.glass-dark {
+  background: rgb(14 22 24 / 0.38);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+/* Frosted white: for working surfaces (forms) that float over imagery. */
+.frost {
+  background: rgb(255 255 255 / 0.82);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 2rem 4rem -1.5rem rgb(18 24 22 / 0.35);
+  color: var(--color-ink);
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-md);
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+}
+@media (min-width: 48rem) { .card { border-radius: var(--radius-lg); } }
+.bento { display: grid; gap: var(--bento-gap); }
+/* Eyebrow chip: dot plus label, centred above section titles. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  font-size: var(--fs-label);
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 520;
+  font-variation-settings: "wdth" 85;
+  font-feature-settings: "case", "tnum";
+}
+.chip::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 999px; background: currentColor; opacity: 0.85; }
+.chip-light { background: var(--color-raised); border: 1px solid var(--color-line); color: var(--color-ink); }
+.chip-light::before { background: var(--color-accent-ink); }
+.shadow-float { box-shadow: 0 1.5rem 3rem -1.25rem rgb(18 24 22 / 0.28); }
+.on-image { text-shadow: 0 1px 24px rgb(10 16 18 / 0.25); }
+
+}
+
+.tone-dark { background: var(--color-night); color: var(--color-ink-on-dark); }
+.tone-dusk { background: var(--color-dusk); color: var(--color-ink-on-dark); }
+.tone-surface { background: var(--color-surface); }
+/* Forest bands: the dark green that ties the page together (inspo: Stillness). Italic
+   phrases take the phacelia violet here, the one place the signature colour is text. */
+.tone-forest { background: var(--color-forest); color: var(--color-ink-on-dark); }
+.tone-forest .voice { color: var(--color-violet-on-dark); }
+.tone-forest .muted { color: var(--color-muted-on-forest); }
+.tone-forest .rail { border-color: rgb(255 255 255 / 0.14); color: var(--color-muted-on-forest); }
+.tone-forest :focus-visible { outline-color: var(--color-focus-on-dark); }
+
+/* ---------- Type roles ---------- */
+.t-hero { font-size: var(--fs-hero); line-height: 0.96; letter-spacing: -0.03em; font-weight: 340; }
+.t-hero, .t-display-xl, .t-display, .t-h1, .t-h2, .t-h3 {
+  font-family: var(--font-display);
+  font-feature-settings: "kern", "liga";
+  text-wrap: balance;
+}
+.t-display-xl { font-size: var(--fs-display-xl); line-height: 0.98; letter-spacing: -0.025em; font-weight: 360; }
+.t-display { font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.022em; font-weight: 360; }
+.t-h1 { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.018em; font-weight: 380; }
+.t-h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.012em; font-weight: 400; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.006em; font-weight: 460; }
+.t-body-l { font-size: var(--fs-body-l); line-height: 1.5; letter-spacing: -0.004em; }
+.t-body { font-size: var(--fs-body); line-height: 1.6; }
+.t-small { font-size: var(--fs-small); line-height: 1.5; letter-spacing: 0.004em; font-weight: 450; }
+.t-label {
+  font-size: var(--fs-label);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 520;
+  font-variation-settings: "wdth" 85;
+  font-feature-settings: "case", "tnum";
+}
+.t-num { font-feature-settings: "tnum", "kern"; }
+/* Hero frame unit: 1% of a 16:9 frame fitted inside the viewport, capped where the root type
+   scale stops growing (2560). The headline and the hero's vertical rhythm run on it, so the hero
+   is one screen tall and keeps one composition from a 13" laptop to a 27" monitor. */
+.hero-frame { --u: min(1vw, 1.7778svh, 1.5rem); --hr: 1rem; }
+@media (min-width: 64rem) {
+  /* "Hero rem": the hero's own type and spacing unit on wide screens, proportional to the frame
+     (16px at a 1440x810 frame) with a 14.5px legibility floor. Remapping the theme's spacing,
+     radius and text tokens here lets every utility inside the hero scale with it unchanged. */
+  .hero-frame {
+    --hr: max(14.5px, calc(var(--u) * 1.11));
+    --spacing-s1: calc(var(--hr) * 0.25);
+    --spacing-s2: calc(var(--hr) * 0.5);
+    --spacing-s3: calc(var(--hr) * 0.75);
+    --spacing-s4: var(--hr);
+    --spacing-s5: calc(var(--hr) * 1.5);
+    --spacing-s6: calc(var(--hr) * 2);
+    --spacing-s7: calc(var(--hr) * 3);
+    --spacing-s8: calc(var(--hr) * 4);
+    --spacing-tap: max(calc(var(--hr) * 2.75), 44px);
+    --radius-xs: calc(var(--hr) * 0.375);
+    --radius-sm: calc(var(--hr) * 0.75);
+    --radius-md: calc(var(--hr) * 1.25);
+    --radius-lg: calc(var(--hr) * 1.75);
+    --fs-body-l: calc(var(--hr) * 1.25);
+    --fs-body: calc(var(--hr) * 1.0625);
+    --fs-small: calc(var(--hr) * 0.875);
+    --fs-label: calc(var(--hr) * 0.8125);
+  }
+  .hero-frame .t-hero { font-size: calc(var(--u) * 7.6); }
+  .hero-frame .chip { padding: calc(var(--hr) * 0.4) calc(var(--hr) * 0.85) calc(var(--hr) * 0.4) calc(var(--hr) * 0.7); gap: calc(var(--hr) * 0.5); }
+  .hero-frame .chip::before { width: calc(var(--hr) * 0.375); height: calc(var(--hr) * 0.375); }
+}
+/* Hero: keep the seated figure and the sun in frame as the viewport ratio changes. */
+.hero-art { object-position: 56% 60%; }
+/* Table cells that stack under 40rem, labelled by their column name. */
+@media (max-width: 39.99rem) {
+  .stack-cell { display: block; padding-block: var(--spacing-s1); padding-right: 0; }
+  .stack-cell::before {
+    content: attr(data-label);
+    display: block;
+    padding-bottom: var(--spacing-s1);
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: var(--fs-label);
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 520;
+    font-variation-settings: "wdth" 85;
+  }
+}
+.measure { max-width: var(--measure); }
+.measure-narrow { max-width: 38ch; }
+.text-pretty { text-wrap: pretty; }
+em.voice, .voice { font-style: italic; font-weight: 340; }
+.muted { color: var(--color-ink-muted); }
+.tone-dark .muted, .tone-dusk .muted { color: var(--color-muted-on-dark); }
+
+/* ---------- Rails: the structural hairline device ---------- */
+.rail {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: 1rem;
+  color: var(--color-ink-muted);
+}
+.tone-dark .rail, .tone-dusk .rail { border-color: var(--color-line-on-dark); color: var(--color-muted-on-dark); }
+
+/* ---------- Focus ---------- */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.tone-dark :focus-visible, .tone-dusk :focus-visible, [data-tone="dark"] :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+}
+.skip-link:focus-visible { transform: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Links ---------- */
+.link {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color var(--t-hover) var(--ease-respond), color var(--t-hover) var(--ease-respond);
+}
+.link:hover { text-decoration-color: currentColor; }
+.link:active { color: var(--color-ink); }
+.tone-dark .link, .tone-dusk .link { color: var(--color-secondary-on-dark); }
+
+/* ---------- Grain ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  mix-blend-mode: soft-light;
+  opacity: 0.045;
+}
+.tone-dark.grain::after, .tone-dusk.grain::after { opacity: 0.07; }
+/* Portrait grain lives on a pseudo-element so it is never picked as the page's LCP image. */
+.portrait-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  mix-blend-mode: soft-light;
+  opacity: 0.12;
+}
+
+/* ---------- Entrance vocabulary (DESIGN.md 6) ---------- */
+.enter-settle { opacity: 0; transform: translateY(0.75rem); }
+.enter-settle.is-in, .is-in .enter-settle { opacity: 1; transform: none; transition: opacity var(--t-enter) var(--ease-settle), transform var(--t-enter) var(--ease-settle); }
+.enter-draw { transform: scaleX(0); transform-origin: left; }
+.enter-draw.is-in { transform: none; transition: transform 900ms var(--ease-glide); }
+.mask-line { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.mask-line > span { display: block; transform: translateY(105%); }
+.is-in .mask-line > span { transform: none; transition: transform var(--t-reveal) var(--ease-settle); }
+.is-in .mask-line:nth-child(2) > span { transition-delay: 140ms; }
+.is-in .mask-line:nth-child(3) > span { transition-delay: 280ms; }
+/* First-viewport entrances run from CSS on load, so headlines never wait for hydration. */
+@keyframes settle-in { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes mask-in { from { transform: translateY(105%); } }
+.intro .enter-settle { opacity: 1; transform: none; animation: settle-in var(--t-enter) var(--ease-settle) both; }
+.intro .mask-line > span { transform: none; animation: mask-in var(--t-reveal) var(--ease-settle) both; }
+.intro .mask-line:nth-child(2) > span { animation-delay: 140ms; }
+.intro .mask-line:nth-child(3) > span { animation-delay: 280ms; }
+/* Hero quick-pick chips arrive one after another, 60ms apart, after the panel settles. */
+.intro .stagger > * { animation: settle-in var(--t-enter) var(--ease-settle) both; }
+.intro .stagger > :nth-child(1) { animation-delay: 420ms; }
+.intro .stagger > :nth-child(2) { animation-delay: 480ms; }
+.intro .stagger > :nth-child(3) { animation-delay: 540ms; }
+.intro .stagger > :nth-child(4) { animation-delay: 600ms; }
+.no-js .enter-settle, .no-js .mask-line > span, .no-js .enter-draw { opacity: 1; transform: none; }
+
+/* ---------- Marquee: a slow, endless row (insurers). The list is rendered twice; the copy is aria-hidden. ---------- */
+.marquee { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; flex-shrink: 0; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track, .marquee[data-paused] .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+/* ---------- Horizontal rail of cards (evening band): native scroll with snap, no library ---------- */
+.snap-row { display: grid; grid-auto-flow: column; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.snap-row::-webkit-scrollbar { display: none; }
+.snap-row > * { scroll-snap-align: start; }
+
+/* Cards lift a little under the pointer: the "responds to you" cue (inspo: Roveia). */
+@media (hover: hover) {
+  .lift { transition: transform var(--t-state) var(--ease-respond), box-shadow var(--t-state) var(--ease-respond); }
+  .lift:hover { transform: translateY(-0.25rem); box-shadow: 0 1.75rem 3rem -1.5rem rgb(10 20 16 / 0.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+  .marquee-toggle { display: none !important; }
+  .lift:hover { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .enter-settle, .enter-draw, .mask-line > span { opacity: 1 !important; transform: none !important; }
+  .intro .stagger > * { animation: none !important; }
+}
+
+@keyframes pulse-dot { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+main:focus { outline: none; }
+@keyframes bilateral { from { left: 0; } to { left: calc(100% - 0.7rem); } }
